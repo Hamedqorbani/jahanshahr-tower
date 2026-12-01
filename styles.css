@@ -18,3 +18,18 @@
 .subnav .menu-icon{width:30px;height:30px;flex-basis:30px;border-radius:9px}
 .subnav .menu-icon svg{width:18px;height:18px}
 @media(max-width:750px){#sidebar{top:0;bottom:0;height:100dvh;max-height:100dvh;padding:18px 14px calc(28px + env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch}#nav{padding-bottom:30px}.nav-item{min-height:50px}.subnav .nav-item{min-height:44px}}
+
+/* Reliable sidebar scrolling on iOS Safari and desktop */
+#sidebar{height:calc(100vh - 24px);max-height:calc(100vh - 24px);min-height:0;overflow-y:scroll!important;overflow-x:hidden;display:flex;flex-direction:column;align-self:start;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+#sidebar h3{flex:0 0 auto}
+#nav{flex:0 0 auto;min-height:min-content;padding-bottom:40px}
+@supports(height:100dvh){#sidebar{height:calc(100dvh - 24px);max-height:calc(100dvh - 24px)}}
+@media(max-width:750px){
+ #sidebar{position:fixed!important;top:0!important;right:0!important;bottom:0!important;left:auto!important;width:min(290px,85vw)!important;height:100vh!important;max-height:100vh!important;min-height:0!important;padding:18px 14px calc(40px + env(safe-area-inset-bottom))!important;overflow-y:scroll!important;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;z-index:20}
+ @supports(height:100dvh){#sidebar{height:100dvh!important;max-height:100dvh!important}}
+ #sidebar.open{transform:translateX(0)!important}
+ #sidebar:not(.open){transform:translateX(110%)!important}
+ #nav{display:flex!important;flex-direction:column!important;flex:0 0 auto!important;gap:6px;padding-bottom:55px!important}
+ #sidebar .nav-item{flex:0 0 auto;min-height:52px}
+ #sidebar .subnav{flex:0 0 auto}
+}
