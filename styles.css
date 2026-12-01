@@ -98,3 +98,11 @@
 :root[data-theme="dark"] .subcard{background:#172335;color:var(--ink);border-color:var(--line)}:root[data-theme="dark"] .subcard.selected,:root[data-theme="dark"] .subcard:hover{background:#223653;border-color:#5477a8}
 :root[data-theme="dark"] .checks{border-color:var(--line)}:root[data-theme="dark"] .cal-day{color:var(--ink)}:root[data-theme="dark"] .cal-day.selected{background:var(--blue);color:#fff}:root[data-theme="dark"] .empty{border-color:#40516a;color:#aab8ca}:root[data-theme="dark"] .empty h3{color:var(--ink)}:root[data-theme="dark"] .access-warning{background:#382819;border-color:#76502a;color:#ffd9a8}
 @media(max-width:750px){.header-actions{gap:5px}.header-icon{width:34px;height:34px;padding:5px}.header-meta{max-width:45%}}
+
+/* Minimal home: only report action and navigation control */
+.hero{display:none!important}
+.toolbar{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin:12px 0 18px!important;justify-content:space-between}
+.toolbar #search,.toolbar #clear{display:none!important}
+.toolbar #menu{min-width:44px;min-height:42px;background:#e8eef8;color:#1e3a8a}
+.toolbar #report{min-height:42px;padding-inline:22px}
+.main{min-height:0}
