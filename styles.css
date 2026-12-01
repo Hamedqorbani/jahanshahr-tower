@@ -267,3 +267,6 @@ html[data-theme="dark"] body .people-manager .people-chips > span.person-chip bu
 .back-stock{margin-top:14px;padding:10px 16px;background:var(--pale);color:var(--ink);border-radius:9px}
 :root[data-theme="dark"] .stock-buy-list{background:#151f2e;border-color:var(--line)}
 @media(max-width:600px){.home-buy-links{grid-template-columns:1fr}.buy-row{align-items:stretch}.buy-row label{justify-content:space-between}.buy-row button{width:100%}}
+
+/* Gym maintenance and electrical service forms */
+.gym-tabs{margin-bottom:14px}.gym-form .formgrid{align-items:start}.gym-equipment-field{position:relative}.gym-form textarea{min-height:88px}.gym-form input[type=file]{max-width:100%}.gym-form .field>label{font-weight:700}.gym-form .formactions{margin-top:14px}.gym-form .stock-name-control{width:100%}.gym-form .hint{display:block;margin-top:6px}:root[data-theme="dark"] .gym-form .field input,:root[data-theme="dark"] .gym-form .field select,:root[data-theme="dark"] .gym-form .field textarea{background:#0e1725;color:var(--ink);border-color:#34445b}
