@@ -58,3 +58,18 @@ $("#report").onclick=reportOpen;$("#close").onclick=()=>$("#modal").classList.ad
 function range(period,isoDate){let d=new Date(isoDate+"T12:00:00"),a=new Date(d),b=new Date(d);if(period==="week"){a.setDate(d.getDate()-((d.getDay()+6)%7));b=new Date(a);b.setDate(a.getDate()+6)}if(period==="month"){a=new Date(d.getFullYear(),d.getMonth(),1);b=new Date(d.getFullYear(),d.getMonth()+1,0)}a.setHours(0,0,0,0);b.setHours(23,59,59,999);return[a,b]}
 $("#make").onclick=()=>{let chosen=all("#checks input:checked").map(x=>x.value),period=$("#period").value,[a,b]=range(period,$("#reportDate").value),acts=data.activities.filter(x=>chosen.includes(x.section)&&new Date(x.time)>=a&&new Date(x.time)<=b),stocks=data.stock.filter(x=>chosen.includes(x.sub)&&new Date(x.time)>=a&&new Date(x.time)<=b),title=period==="day"?"روزانه":period==="week"?"هفتگی":"ماهانه";let html='<h3>گزارش '+title+' برج جهانشهر</h3><p>از '+new Intl.DateTimeFormat("fa-IR-u-ca-persian",{dateStyle:"long"}).format(a)+' تا '+new Intl.DateTimeFormat("fa-IR-u-ca-persian",{dateStyle:"long"}).format(b)+'</p><p>تعداد فعالیت‌ها: <b>'+fa(acts.length)+'</b> | ردیف‌های انبار: <b>'+fa(stocks.length)+'</b></p><h4>فعالیت‌ها</h4>'+(acts.length?acts.map(x=>'<p>• <b>'+esc(x.title)+'</b> — '+esc(sections.find(s=>s[0]===x.section)?.[1])+' — '+esc(x.status)+'<br>'+esc(x.desc)+'<br><small>'+new Date(x.time).toLocaleString("fa-IR")+'</small></p>').join(""):"<p>فعالیتی ثبت نشده است.</p>")+'<h4>انبار</h4>'+(stocks.length?stocks.map(x=>'<p>• '+esc(x.name)+' — '+esc(stores.find(s=>s[0]===x.sub)?.[1])+' — موجودی فعلی: '+fa(x.qty)+' '+esc(x.unit||"")+'</p>').join(""):"<p>تغییری ثبت نشده است.</p>");$("#output").innerHTML=html;$("#output").classList.remove("hidden");$("#print").disabled=false};
 $("#print").onclick=()=>window.print();nav();counts();
+
+// Close the mobile navigation when the user taps anywhere outside it.
+document.addEventListener("click",event=>{
+  const sidebar=$("#sidebar"),menuButton=$("#menu");
+  if(sidebar.classList.contains("open")&&!sidebar.contains(event.target)&&!menuButton.contains(event.target)){
+    sidebar.classList.remove("open");
+  }
+});
+document.addEventListener("keydown",event=>{
+  if(event.key==="Escape")$("#sidebar").classList.remove("open");
+});
+$("#menu").onclick=()=>{
+  const sidebar=$("#sidebar");
+  sidebar.classList.toggle("open");
+};
