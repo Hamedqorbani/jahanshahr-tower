@@ -187,3 +187,36 @@ header .header-controls{display:flex;align-items:center;justify-content:flex-sta
  outline:2px solid #6ea8ff;
  outline-offset:1px;
 }
+
+
+/* Dark theme: full contrast for inventory recipient manager */
+:root[data-theme="dark"] .people-manager{
+  background:#151f2e!important;
+  color:#f1f5fb!important;
+  border-color:#40516a!important;
+}
+:root[data-theme="dark"] .people-manager h4{
+  color:#f8fafc!important;
+}
+:root[data-theme="dark"] .people-manager .person-form input{
+  background:#26364b!important;
+  color:#ffffff!important;
+  -webkit-text-fill-color:#ffffff!important;
+  border:1px solid #647b98!important;
+}
+:root[data-theme="dark"] .people-manager .person-form input::placeholder{
+  color:#d0dbea!important;
+  -webkit-text-fill-color:#d0dbea!important;
+  opacity:1!important;
+}
+:root[data-theme="dark"] .people-manager .person-chip{
+  background:#dce8f7!important;
+  color:#142238!important;
+  border:1px solid #a9bfdc!important;
+}
+:root[data-theme="dark"] .people-manager .person-chip button{
+  color:#a01828!important;
+}
+:root[data-theme="dark"] .people-manager .hint{
+  color:#c2cede!important;
+}
