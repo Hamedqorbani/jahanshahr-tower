@@ -95,7 +95,7 @@ $("#menu").onclick=()=>{
   document.documentElement.dataset.theme=theme;
   const b=$("#themeToggle");
   if(b){
-   b.textContent="";
+   b.textContent=theme==="dark"?"◑":"◐";
    b.title=theme==="dark"?"فعال‌کردن تم روشن":"فعال‌کردن تم تاریک";
    b.setAttribute("aria-label",b.title);
    b.setAttribute("aria-pressed",String(theme==="dark"));
