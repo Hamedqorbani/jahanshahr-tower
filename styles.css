@@ -220,3 +220,25 @@ header .header-controls{display:flex;align-items:center;justify-content:flex-sta
 :root[data-theme="dark"] .people-manager .hint{
   color:#c2cede!important;
 }
+
+
+/* Force readable recipient-name chips and their remove controls in dark mode */
+html[data-theme="dark"] body .people-manager .people-chips > span.person-chip,
+:root[data-theme="dark"] body .people-manager .people-chips > span.person-chip{
+  display:inline-flex!important;
+  background-color:#e7eef8!important;
+  color:#17263d!important;
+  -webkit-text-fill-color:#17263d!important;
+  border:1px solid #9eb4d1!important;
+  opacity:1!important;
+  visibility:visible!important;
+}
+html[data-theme="dark"] body .people-manager .people-chips > span.person-chip button,
+:root[data-theme="dark"] body .people-manager .people-chips > span.person-chip button{
+  background-color:transparent!important;
+  color:#a01828!important;
+  -webkit-text-fill-color:#a01828!important;
+  opacity:1!important;
+  visibility:visible!important;
+  font-weight:800!important;
+}
