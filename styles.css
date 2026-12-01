@@ -167,3 +167,23 @@ header .header-controls{display:flex;align-items:center;justify-content:flex-sta
  header .header-controls{gap:6px}
  header #themeToggle,header #accountButton{flex-basis:32px;width:32px;height:32px;min-width:32px}
 }
+
+/* Improve readability of the add-recipient field in dark mode */
+:root[data-theme="dark"] .people-manager .person-form input,
+:root[data-theme="dark"] .person-form input{
+ background:#26364b!important;
+ color:#f8fafc!important;
+ -webkit-text-fill-color:#f8fafc!important;
+ border:1px solid #536984!important;
+ caret-color:#ffffff;
+}
+:root[data-theme="dark"] .people-manager .person-form input::placeholder,
+:root[data-theme="dark"] .person-form input::placeholder{
+ color:#c0ccda!important;
+ opacity:1;
+}
+:root[data-theme="dark"] .people-manager .person-form input:focus,
+:root[data-theme="dark"] .person-form input:focus{
+ outline:2px solid #6ea8ff;
+ outline-offset:1px;
+}
