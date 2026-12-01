@@ -242,3 +242,13 @@ html[data-theme="dark"] body .people-manager .people-chips > span.person-chip bu
   visibility:visible!important;
   font-weight:800!important;
 }
+
+
+/* Inventory item name autocomplete */
+.stock-name-field{position:relative}
+.stock-name-suggestions{position:absolute;z-index:20;top:100%;right:0;left:0;max-height:220px;overflow-y:auto;background:#fff;border:1px solid #b8c7dc;border-radius:9px;box-shadow:0 8px 22px #0f172a24;padding:4px;margin-top:3px}
+.stock-name-option{display:block;width:100%;text-align:right;background:transparent;color:#172033;padding:9px 10px;border-radius:6px;font-size:12px}
+.stock-name-option:hover,.stock-name-option:focus{background:#e8eef8;color:#1d4ed8}
+:root[data-theme="dark"] .stock-name-suggestions{background:#172335;border-color:#536984;box-shadow:0 8px 22px #0008}
+:root[data-theme="dark"] .stock-name-option{background:transparent;color:#f1f5fb}
+:root[data-theme="dark"] .stock-name-option:hover,:root[data-theme="dark"] .stock-name-option:focus{background:#2b405d;color:#fff}
