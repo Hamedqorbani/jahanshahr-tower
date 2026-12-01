@@ -33,3 +33,51 @@
  #sidebar .nav-item{flex:0 0 auto;min-height:52px}
  #sidebar .subnav{flex:0 0 auto}
 }
+
+
+/* Final navigation scroll fix: make the menu list its own scroll container */
+#sidebar{
+  display:flex!important;
+  flex-direction:column!important;
+  height:calc(100vh - 24px)!important;
+  max-height:calc(100vh - 24px)!important;
+  min-height:0!important;
+  overflow:hidden!important;
+}
+#sidebar>h3{flex:0 0 auto!important}
+#sidebar>#nav{
+  display:block!important;
+  flex:1 1 0!important;
+  min-height:0!important;
+  height:0!important;
+  overflow-y:auto!important;
+  overflow-x:hidden!important;
+  overscroll-behavior-y:contain;
+  -webkit-overflow-scrolling:touch;
+  touch-action:pan-y;
+  padding-bottom:24px!important;
+}
+#sidebar>#nav .nav-item,
+#sidebar>#nav .subnav{flex-shrink:0}
+#sidebar>#nav::-webkit-scrollbar{width:5px}
+#sidebar>#nav::-webkit-scrollbar-thumb{background:#aebdd1;border-radius:8px}
+@supports(height:100dvh){
+  #sidebar{height:calc(100dvh - 24px)!important;max-height:calc(100dvh - 24px)!important}
+}
+@media(max-width:750px){
+  #sidebar{
+    position:fixed!important;top:0!important;right:0!important;bottom:0!important;left:auto!important;
+    width:min(290px,85vw)!important;height:100vh!important;max-height:100vh!important;
+    padding:18px 14px calc(18px + env(safe-area-inset-bottom))!important;
+    overflow:hidden!important;z-index:30!important;
+  }
+  @supports(height:100dvh){#sidebar{height:100dvh!important;max-height:100dvh!important}}
+  #sidebar>#nav{
+    height:0!important;min-height:0!important;max-height:none!important;
+    overflow-y:scroll!important;overscroll-behavior-y:contain;
+    -webkit-overflow-scrolling:touch;touch-action:pan-y;
+    padding-bottom:calc(36px + env(safe-area-inset-bottom))!important;
+  }
+  #sidebar.open{transform:translateX(0)!important}
+  #sidebar:not(.open){transform:translateX(110%)!important}
+}
