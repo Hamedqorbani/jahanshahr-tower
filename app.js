@@ -8,7 +8,27 @@ function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&l
 function notify(t){let x=$("#toast");x.textContent=t;x.classList.add("show");setTimeout(()=>x.classList.remove("show"),2400)}
 function counts(){$("#stats").innerHTML='<div class="stat">🧾 فعالیت‌های ثبت‌شده<strong>'+fa(data.activities.length)+'</strong></div><div class="stat">📦 ردیف‌های انبار<strong>'+fa(data.stock.length)+'</strong></div><div class="stat">🧩 بخش‌های اصلی<strong>۱۴</strong></div>'}
 function clock(){let d=new Date();$("#clock").textContent=d.toLocaleTimeString("fa-IR")+" · "+new Intl.DateTimeFormat("fa-IR-u-ca-persian",{weekday:"long",year:"numeric",month:"long",day:"numeric"}).format(d);$("#today").textContent=new Intl.DateTimeFormat("fa-IR-u-ca-persian",{year:"numeric",month:"long",day:"numeric"}).format(d)}clock();setInterval(clock,1000);
-function nav(){let n=$("#nav");n.innerHTML="";sections.forEach(([id,name,em])=>{let b=document.createElement("button");b.className="nav-item"+(active===id?" active":"");b.innerHTML='<span class="emoji">'+em+'</span>'+name;b.onclick=()=>open(id);n.append(b);if(id==="warehouse"&&active===id){let box=document.createElement("div");box.className="subnav";stores.forEach(([sid,sname,se])=>{let z=document.createElement("button");z.className="nav-item";z.innerHTML='<span class="emoji">'+se+'</span>'+sname;z.onclick=()=>{sub=sid;draw()};box.append(z)});n.append(box)}})}
+const iconArt={
+boiler:'<circle cx="12" cy="12" r="8"/><path d="M12 4v4m-4 4h8m-7 4h6M9 8l-2-2m10 2 2-2"/><path d="M12 10c-2 2-2 4 0 5 2-1 2-3 0-5Z"/>',
+chiller:'<path d="M12 2v20M4 7l16 10M4 17 20 7M8 3l4 3 4-3M8 21l4-3 4 3M2 9l4-1 1-4M17 20l1-4 4-1M2 15l4 1 1 4M17 4l1 4 4 1"/>',
+exhaust:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M12 10c-1-5 2-6 4-5 2 2 0 4-4 7m2 0c5-1 6 2 5 4-2 2-4 0-7-4m-1 2c1 5-2 6-4 5-2-2 0-4 4-7m-2-1c-5 1-6-2-5-4 2-2 4 0 7 4"/>',
+electric:'<path d="m13 2-9 12h7l-1 8 10-13h-7z"/>',
+irrigation:'<path d="M12 21v-9m0 4c-6 0-8-4-8-8 5 0 8 2 8 8Zm0-4c0-5 3-8 8-8 0 5-3 8-8 8Z"/><path d="M4 4 2 2m18 2 2-2"/>',
+pool:'<path d="M3 9c2 0 2-2 4-2s2 2 5 2 3-2 5-2 2 2 4 2M3 15c2 0 2-2 4-2s2 2 5 2 3-2 5-2 2 2 4 2M3 21c2 0 2-2 4-2s2 2 5 2 3-2 5-2 2 2 4 2"/><path d="M12 2v4m-3-3 3 3 3-3"/>',
+jacuzzi:'<path d="M4 12h16l-2 8H6zM7 8c-2-2 2-3 0-5m5 5c-2-2 2-3 0-5m5 5c-2-2 2-3 0-5"/>',
+fire:'<path d="M8 21h8m-7-3h6V8H9zM10 8V5h4v3m-2-3V2m-1 10c-2 2 0 4 1 4s3-2 1-4"/>',
+fountains:'<path d="M12 21v-9m-5 9h10M7 12c-3-2-3-5-1-7 1 3 4 3 4 7m7 0c3-2 3-5 1-7-1 3-4 3-4 7M5 16h14"/>',
+elevators:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="m9 8 3-3 3 3m-6 8 3 3 3-3M12 5v14"/>',
+common:'<path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6M8 10h2m4 0h2"/>',
+gym:'<path d="M3 9v6m4-9v12m10-12v12m4-9v6M7 12h10"/>',
+cameras:'<path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="4"/>',
+warehouse:'<path d="m3 9 9-6 9 6v12H3zM3 9h18M8 21v-7h8v7"/>',
+'common-store':'<path d="M3 9h18l-2-6H5zM5 9v12h14V9M9 21v-7h6v7"/>',
+'technical-store':'<path d="M14 6a5 5 0 0 0-6 6l-5 5 4 4 5-5a5 5 0 0 0 6-6l-3 3-4-4z"/>',
+'building-store':'<path d="M4 21V4h11v17M15 10h5v11M7 8h2m3 0h1M7 12h2m3 0h1M7 16h2m3 0h1M9 21v-3h3v3"/>'
+};
+function menuIcon(id){return '<span class="menu-icon"><svg viewBox="0 0 24 24" aria-hidden="true">'+(iconArt[id]||iconArt.common)+'</svg></span>'}
+function nav(){let n=$("#nav");n.innerHTML="";sections.forEach(([id,name])=>{let b=document.createElement("button");b.className="nav-item"+(active===id?" active":"");b.innerHTML=menuIcon(id)+'<span class="nav-label">'+name+'</span>';b.onclick=()=>open(id);n.append(b);if(id==="warehouse"&&active===id){let box=document.createElement("div");box.className="subnav";stores.forEach(([sid,sname])=>{let z=document.createElement("button");z.className="nav-item";z.innerHTML=menuIcon(sid)+'<span class="nav-label">'+sname+'</span>';z.onclick=()=>{sub=sid;draw()};box.append(z)});n.append(box)}})}
 function open(id){active=id;if(id==="warehouse")sub="common-store";nav();draw();$("#sidebar").classList.remove("open")}
 function draw(){if(!active){$("#heading").textContent="نمای کلی";$("#panel").innerHTML='<div class="empty">🛠️<h3>از منوی بخش‌ها شروع کنید</h3><p>یک بخش را انتخاب کنید تا فرم ثبت فعالیت نمایش داده شود.</p></div>';return}
 let s=sections.find(x=>x[0]===active);$("#heading").textContent=s[1];let h="";
