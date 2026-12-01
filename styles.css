@@ -106,3 +106,7 @@
 .toolbar #menu{min-width:44px;min-height:42px;background:#e8eef8;color:#1e3a8a}
 .toolbar #report{min-height:42px;padding-inline:22px}
 .main{min-height:0}
+
+/* Connection state is detected silently; never show an online/offline label */
+.header-meta{display:block!important}
+#connectionStatus,.connection{display:none!important}
