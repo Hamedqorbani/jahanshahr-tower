@@ -88,8 +88,28 @@ $("#menu").onclick=()=>{
 
 /* Theme preference and future account entry point */
 (function(){
- const key="jahanshahr-theme";let theme=localStorage.getItem(key)||"light";
- function apply(){document.documentElement.dataset.theme=theme;const b=$("#themeToggle");if(b){b.textContent=theme==="dark"?"☀️":"🌙";b.title=theme==="dark"?"فعال‌کردن تم روشن":"فعال‌کردن تم تاریک";b.setAttribute("aria-label",b.title)}}
- apply();const t=$("#themeToggle");if(t)t.onclick=()=>{theme=theme==="dark"?"light":"dark";localStorage.setItem(key,theme);apply()};
- const a=$("#accountButton");if(a)a.onclick=()=>notify("ورود کاربران در نسخه آینده فعال می‌شود.");
+ const key="jahanshahr-theme";
+ let theme="light";
+ try{theme=localStorage.getItem(key)||"light"}catch(e){}
+ function apply(){
+  document.documentElement.dataset.theme=theme;
+  const b=$("#themeToggle");
+  if(b){
+   b.textContent=theme==="dark"?"☀️":"🌙";
+   b.title=theme==="dark"?"فعال‌کردن تم روشن":"فعال‌کردن تم تاریک";
+   b.setAttribute("aria-label",b.title);
+   b.setAttribute("aria-pressed",String(theme==="dark"));
+  }
+  const meta=document.querySelector('meta[name="theme-color"]');
+  if(meta)meta.content=theme==="dark"?"#0b1220":"#172554";
+ }
+ apply();
+ const t=$("#themeToggle");
+ if(t)t.addEventListener("click",()=>{
+  theme=theme==="dark"?"light":"dark";
+  try{localStorage.setItem(key,theme)}catch(e){}
+  apply();
+ });
+ const a=$("#accountButton");
+ if(a)a.addEventListener("click",()=>notify("ورود کاربران در نسخه آینده فعال می‌شود."));
 })();
