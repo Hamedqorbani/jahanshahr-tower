@@ -154,3 +154,16 @@ header{gap:16px;min-width:0}
 .stock-preview{margin:16px 0;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden}.stock-preview h4{margin:0 0 12px}.stock-preview .table-wrap{overflow-x:auto}.stock-preview .stocktable{min-width:760px}.stock-preview .hint{margin:10px 0 0}.stock-preview .formactions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.stocktable button{white-space:nowrap}
 
 .stock-movement-history{margin-top:18px;padding:13px;border:1px solid var(--line);border-radius:11px;background:var(--card)}.stock-movement-history h4{margin:0 0 10px}.stock-movement-history .table-wrap{overflow:auto}.stock-movement-history .stocktable{min-width:920px}.stock-movement-history .movement-voided{opacity:.55;text-decoration:line-through}.stocktable .danger-button{background:#fee2e2;color:#991b1b}:root[data-theme="dark"] .stock-movement-history{background:#151f2e;border-color:var(--line)}:root[data-theme="dark"] .stocktable .danger-button{background:#482a30;color:#fecaca}
+
+/* Header controls sit below the clock at the far left */
+header .header-actions{flex:0 0 220px;width:220px;min-width:220px;display:flex;flex-direction:column;align-items:flex-start;gap:4px;direction:ltr}
+header .header-meta{width:100%;min-width:0;max-width:none;flex:none;display:flex!important;flex-direction:column;align-items:flex-start;gap:4px}
+header #clock{text-align:left;width:100%;min-height:0}
+header .header-controls{display:flex;align-items:center;justify-content:flex-start;gap:7px;direction:ltr}
+@media(max-width:750px){
+ header .header-actions{flex:0 0 132px;width:132px;min-width:132px;align-items:flex-start;gap:3px}
+ header .header-meta{width:100%;min-width:0;max-width:none;align-items:flex-start}
+ header #clock{font-size:9px;line-height:1.55;min-height:0}
+ header .header-controls{gap:6px}
+ header #themeToggle,header #accountButton{flex-basis:32px;width:32px;height:32px;min-width:32px}
+}
