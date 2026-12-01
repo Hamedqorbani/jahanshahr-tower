@@ -134,3 +134,17 @@ header{gap:16px;min-width:0}
  #themeToggle::before{width:14px}
  #themeToggle[aria-pressed="true"]::before{width:17px}
 }
+
+
+/* Theme control styled like the Zuno theme button */
+#themeToggle{
+  flex:0 0 42px!important;width:42px!important;height:42px!important;min-width:42px!important;
+  padding:0!important;border-radius:13px!important;display:grid!important;place-items:center!important;
+  background:#ffffff1c!important;border:1px solid #ffffff45!important;color:#fff!important;
+  font-family:Arial,sans-serif!important;font-size:25px!important;font-weight:400!important;line-height:1!important;
+  transition:background .2s,border-color .2s,transform .2s!important;
+}
+#themeToggle:active{transform:scale(.94)}
+#themeToggle::before{content:none!important;display:none!important}
+:root[data-theme="dark"] #themeToggle{background:#223044!important;border-color:#40536d!important;color:#dce9ff!important}
+@media(max-width:750px){#themeToggle{flex-basis:36px!important;width:36px!important;height:36px!important;min-width:36px!important;font-size:22px!important;border-radius:12px!important}}
