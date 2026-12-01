@@ -252,3 +252,5 @@ html[data-theme="dark"] body .people-manager .people-chips > span.person-chip bu
 :root[data-theme="dark"] .stock-name-suggestions{background:#172335;border-color:#536984;box-shadow:0 8px 22px #0008}
 :root[data-theme="dark"] .stock-name-option{background:transparent;color:#f1f5fb}
 :root[data-theme="dark"] .stock-name-option:hover,:root[data-theme="dark"] .stock-name-option:focus{background:#2b405d;color:#fff}
+
+.stock-name-control{display:flex;align-items:stretch;gap:6px}.stock-name-control input{flex:1;min-width:0}.stock-add-item{flex:0 0 38px;width:38px;min-width:38px;padding:0;border:1px solid #2563eb;border-radius:9px;background:#2563eb;color:#fff;font-size:25px;line-height:1;font-weight:600}.stock-add-item:active{transform:scale(.96)}.stock-name-suggestions{top:calc(100% - 25px)}
