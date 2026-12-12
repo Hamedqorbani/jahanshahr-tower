@@ -278,3 +278,24 @@ html[data-theme="dark"] body .people-manager .people-chips > span.person-chip bu
 .report-activity{padding:10px 0;border-bottom:1px dashed var(--line);font-size:12px;line-height:2}
 .report-activity:last-child{border-bottom:0;padding-bottom:0}
 .report-activity p{margin:4px 0 0;color:var(--ink)}
+
+/* Fire safety form readability and aligned checklist controls */
+.fire-form{color:#172033}
+.fire-form .field label{color:#172033;font-size:15px;font-weight:800}
+.fire-form .service-checks{display:grid;grid-template-columns:1fr;gap:9px;padding:12px;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:12px}
+.fire-form .service-check{display:flex;flex-direction:row;direction:rtl;align-items:center;justify-content:flex-start;gap:12px;padding:11px 13px;background:#fff;border:1px solid #d5deea;border-radius:9px;color:#172033!important;font-size:15px!important;font-weight:700;line-height:1.8;cursor:pointer}
+.fire-form .service-check input[type=checkbox]{appearance:auto;-webkit-appearance:checkbox;flex:0 0 21px;width:21px;height:21px;margin:0;accent-color:#1d4ed8}
+.fire-form .service-check span{display:block;flex:1;text-align:right;color:#172033!important}
+.fire-form textarea,.fire-form input{font-size:15px!important;color:#172033}
+.fire-form .fire-date-field{gap:9px}
+.fire-form #firePerformedDate{background:#fff;color:#172033;font-size:16px!important;font-weight:800;border:1px solid #94a3b8;max-width:100%;direction:rtl}
+.fire-form .fire-date-calendar{max-width:420px;color:#172033}
+.fire-form .fire-date-calendar .cal-day{min-height:40px;font-size:14px;color:#172033}
+.fire-form .fire-date-calendar .cal-week{font-size:12px;font-weight:800;color:#334155}
+.fire-form .fire-date-calendar .cal-head b{font-size:15px;color:#172033}
+.fire-form .hint{font-size:12px;color:#475569}
+:root[data-theme="dark"] .fire-form{color:#f1f5f9}
+:root[data-theme="dark"] .fire-form .field label,:root[data-theme="dark"] .fire-form .service-check span,:root[data-theme="dark"] .fire-form .service-check{color:#f1f5f9!important}
+:root[data-theme="dark"] .fire-form .service-checks{background:#101b2a;border-color:#475569}
+:root[data-theme="dark"] .fire-form .service-check{background:#1d2b3d;border-color:#52657e}
+:root[data-theme="dark"] .fire-form #firePerformedDate{background:#fff;color:#172033}
