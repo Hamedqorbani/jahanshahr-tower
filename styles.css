@@ -270,3 +270,11 @@ html[data-theme="dark"] body .people-manager .people-chips > span.person-chip bu
 
 /* Gym maintenance and electrical service forms */
 .gym-tabs{margin-bottom:14px}.gym-form .formgrid{align-items:start}.gym-equipment-field{position:relative}.gym-form textarea{min-height:88px}.gym-form input[type=file]{max-width:100%}.gym-form .field>label{font-weight:700}.gym-form .formactions{margin-top:14px}.gym-form .stock-name-control{width:100%}.gym-form .hint{display:block;margin-top:6px}:root[data-theme="dark"] .gym-form .field input,:root[data-theme="dark"] .gym-form .field select,:root[data-theme="dark"] .gym-form .field textarea{background:#0e1725;color:var(--ink);border-color:#34445b}
+
+/* Consolidated work-report sections and dated activity entries */
+.report-section{margin:14px 0;padding:13px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.report-section>h4{margin:0 0 10px;padding-bottom:9px;border-bottom:1px solid var(--line);font-size:14px}
+.report-section>h4 small{font-weight:500;color:var(--muted);font-size:11px}
+.report-activity{padding:10px 0;border-bottom:1px dashed var(--line);font-size:12px;line-height:2}
+.report-activity:last-child{border-bottom:0;padding-bottom:0}
+.report-activity p{margin:4px 0 0;color:var(--ink)}
