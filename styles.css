@@ -299,3 +299,22 @@ html[data-theme="dark"] body .people-manager .people-chips > span.person-chip bu
 :root[data-theme="dark"] .fire-form .service-checks{background:#101b2a;border-color:#475569}
 :root[data-theme="dark"] .fire-form .service-check{background:#1d2b3d;border-color:#52657e}
 :root[data-theme="dark"] .fire-form #firePerformedDate{background:#fff;color:#172033}
+
+/* Compact popup Jalali date picker for fire safety reports */
+.fire-date-field{position:relative}
+.fire-date-control{display:flex;align-items:center;gap:8px;max-width:320px}
+.fire-date-control #firePerformedDate{flex:1;min-width:0}
+.fire-calendar-trigger{flex:0 0 46px;width:46px;height:44px;border:1px solid #64748b;border-radius:9px;background:#e8eef8;color:#17345f;font-size:25px;font-weight:700;display:grid;place-items:center}
+.fire-calendar-trigger:active{transform:scale(.96)}
+.fire-date-field .fire-date-calendar{position:absolute;z-index:100;top:calc(100% - 4px);right:0;width:min(340px,calc(100vw - 56px));max-width:340px;padding:12px;background:#fff;color:#172033;border:1px solid #94a3b8;border-radius:13px;box-shadow:0 14px 40px #0f172a40}
+.fire-calendar-title{font-size:14px;font-weight:800;margin:0 0 10px;color:#172033}
+.fire-calendar-body .cal-day{min-height:38px;font-size:14px}
+.fire-calendar-body .cal-week{font-size:12px;font-weight:800}
+.fire-calendar-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid #cbd5e1}
+.fire-calendar-actions button{min-height:38px;padding:7px 14px;border-radius:8px;background:#e2e8f0;color:#172033;font-size:13px;font-weight:700}
+.fire-calendar-actions button.primary{background:#1d4ed8;color:#fff}
+:root[data-theme="dark"] .fire-calendar-trigger{background:#26364b;color:#f8fafc;border-color:#647b98}
+:root[data-theme="dark"] .fire-date-field .fire-date-calendar{background:#151f2e;color:#f1f5f9;border-color:#647b98}
+:root[data-theme="dark"] .fire-calendar-title{color:#f8fafc}
+:root[data-theme="dark"] .fire-calendar-actions{border-color:#475569}
+:root[data-theme="dark"] .fire-calendar-actions button:not(.primary){background:#34445b;color:#f8fafc}
