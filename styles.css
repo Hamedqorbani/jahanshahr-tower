@@ -318,3 +318,8 @@ html[data-theme="dark"] body .people-manager .people-chips > span.person-chip bu
 :root[data-theme="dark"] .fire-calendar-title{color:#f8fafc}
 :root[data-theme="dark"] .fire-calendar-actions{border-color:#475569}
 :root[data-theme="dark"] .fire-calendar-actions button:not(.primary){background:#34445b;color:#f8fafc}
+
+
+/* Circular Jahanshahr logo in the top-right header */
+.brand{display:flex;align-items:center;justify-content:flex-start;min-width:0}.brand-logo{display:block;width:72px;height:72px;object-fit:contain;flex:0 0 72px}
+@media(max-width:750px){header{min-height:78px}.brand{flex:1 1 auto;max-width:none}.brand-logo{width:62px;height:62px;flex-basis:62px}}
