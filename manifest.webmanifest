@@ -10,4 +10,4 @@
   "display": "standalone",
   "background_color": "#f4f7fb",
   "theme_color": "#172554",
-  "icons": []}
+  "icons": [{"src":"./logo.png?v=jahanshahr-logo-1","sizes":"256x252","type":"image/png","purpose":"any"}]}
