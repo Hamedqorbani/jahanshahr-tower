@@ -1,5 +1,5 @@
-const CACHE_NAME="jahanshahr-shell-v33";
-const APP_SHELL=["./","./index.html","./styles.css?v=fire-date-popup-v1","./app.js?v=fire-date-popup-v1","./manifest.webmanifest","./icon.svg"];
+const CACHE_NAME="jahanshahr-shell-v34";
+const APP_SHELL=["./","./index.html","./styles.css?v=warehouse-delete-invalid-report-v1","./app.js?v=fire-date-popup-v1","./manifest.webmanifest","./icon.svg"];
 self.addEventListener("install",event=>{event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(APP_SHELL)).then(()=>self.skipWaiting()));});
 self.addEventListener("activate",event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE_NAME).map(key=>caches.delete(key)))).then(()=>self.clients.claim()));});
 self.addEventListener("fetch",event=>{
