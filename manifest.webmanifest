@@ -10,12 +10,4 @@
   "display": "standalone",
   "background_color": "#f4f7fb",
   "theme_color": "#172554",
-  "icons": [
-    {
-      "src": "./logo.png",
-      "sizes": "256x252",
-      "type": "image/png",
-      "purpose": "any"
-    }
-  ]
-}
+  "icons": []}
